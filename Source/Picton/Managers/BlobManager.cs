@@ -100,10 +100,10 @@ namespace Picton.Managers
 		}
 
 		/// <inheritdoc/>
-		public async Task UploadStreamAsync(string blobName, Stream stream, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
+		public async Task UploadStreamAsync(string blobName, Stream content, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
 		{
 			ArgumentNullException.ThrowIfNullOrEmpty(blobName, nameof(blobName), "You must specify the name of the blob");
-			ArgumentNullException.ThrowIfNull(stream);
+			ArgumentNullException.ThrowIfNull(content);
 
 			if (maxLeaseAttempts < 1 || maxLeaseAttempts > 10) throw new ArgumentOutOfRangeException(nameof(maxLeaseAttempts), "Number of attempts must be between 1 and 10");
 
@@ -123,7 +123,7 @@ namespace Picton.Managers
 				if (string.IsNullOrEmpty(leaseId)) throw new Exception("Unable to obtain blob lease");
 			}
 
-			await blob.UploadStreamAsync(stream, mimeType, cacheControl, contentEncoding, leaseId, cancellationToken).ConfigureAwait(false);
+			await blob.UploadStreamAsync(content, mimeType, cacheControl, contentEncoding, leaseId, cancellationToken).ConfigureAwait(false);
 
 			if (metadata != null)
 			{
@@ -134,9 +134,9 @@ namespace Picton.Managers
 		}
 
 		/// <inheritdoc/>
-		public Task UploadBytesAsync(string blobName, byte[] buffer, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
+		public Task UploadBytesAsync(string blobName, byte[] content, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
 		{
-			var memorystream = new MemoryStream(buffer);
+			var memorystream = new MemoryStream(content);
 			return this.UploadStreamAsync(blobName, memorystream, mimeType, metadata, cacheControl, contentEncoding, acquireLease, maxLeaseAttempts, cancellationToken);
 		}
 
@@ -155,10 +155,10 @@ namespace Picton.Managers
 		}
 
 		/// <inheritdoc/>
-		public async Task AppendStreamAsync(string blobName, Stream stream, IDictionary<string, string> metadata = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
+		public async Task AppendStreamAsync(string blobName, Stream content, IDictionary<string, string> metadata = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
 		{
 			ArgumentNullException.ThrowIfNullOrEmpty(blobName, nameof(blobName), "You must specify the name of the blob");
-			ArgumentNullException.ThrowIfNull(stream);
+			ArgumentNullException.ThrowIfNull(content);
 
 			if (maxLeaseAttempts < 1 || maxLeaseAttempts > 10) throw new ArgumentOutOfRangeException(nameof(maxLeaseAttempts), "Number of attempts must be between 1 and 10");
 
@@ -178,7 +178,7 @@ namespace Picton.Managers
 				if (string.IsNullOrEmpty(leaseId)) throw new Exception("Unable to obtain blob lease");
 			}
 
-			await blob.AppendStreamAsync(stream, leaseId, cancellationToken).ConfigureAwait(false);
+			await blob.AppendStreamAsync(content, leaseId, cancellationToken).ConfigureAwait(false);
 
 			if (metadata != null)
 			{
@@ -189,9 +189,9 @@ namespace Picton.Managers
 		}
 
 		/// <inheritdoc/>
-		public Task AppendBytesAsync(string blobName, byte[] buffer, IDictionary<string, string> metadata = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
+		public Task AppendBytesAsync(string blobName, byte[] content, IDictionary<string, string> metadata = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default)
 		{
-			var memoryStream = new MemoryStream(buffer);
+			var memoryStream = new MemoryStream(content);
 			return AppendStreamAsync(blobName, memoryStream, metadata, acquireLease, maxLeaseAttempts, cancellationToken);
 		}
 

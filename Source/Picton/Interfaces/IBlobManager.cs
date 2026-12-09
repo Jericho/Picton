@@ -44,7 +44,7 @@ namespace Picton.Interfaces
 		/// appending data. If the lease cannot be acquired after the specified number of attempts, the operation will fail.
 		/// The method does not close or dispose the provided stream.</remarks>
 		/// <param name="blobName">The name of the blob to which the stream will be appended. Cannot be null or empty.</param>
-		/// <param name="stream">The stream containing the data to append to the blob. The stream must be readable and positioned at the start of
+		/// <param name="content">The stream containing the data to append to the blob. The stream must be readable and positioned at the start of
 		/// the data to append.</param>
 		/// <param name="metadata">An optional dictionary of metadata to associate with the blob. If null, no metadata is set or updated.</param>
 		/// <param name="acquireLease">true to acquire a lease on the blob before appending; otherwise, false. Acquiring a lease can help prevent
@@ -52,7 +52,7 @@ namespace Picton.Interfaces
 		/// <param name="maxLeaseAttempts">The maximum number of attempts to acquire a lease if requested. Must be greater than zero.</param>
 		/// <param name="cancellationToken">A cancellation token that can be used to cancel the asynchronous operation.</param>
 		/// <returns>A task that represents the asynchronous append operation.</returns>
-		Task AppendStreamAsync(string blobName, Stream stream, IDictionary<string, string> metadata = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default);
+		Task AppendStreamAsync(string blobName, Stream content, IDictionary<string, string> metadata = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Appends the specified text content to the end of the blob identified by the given name asynchronously.
@@ -167,7 +167,7 @@ namespace Picton.Interfaces
 		/// uploading. The operation is performed asynchronously and may be canceled using the provided cancellation
 		/// token.</remarks>
 		/// <param name="blobName">The name of the blob to which the data will be uploaded. Cannot be null or empty.</param>
-		/// <param name="buffer">The byte array containing the data to upload. Cannot be null.</param>
+		/// <param name="content">The byte array containing the data to upload. Cannot be null.</param>
 		/// <param name="mimeType">The MIME type to associate with the blob. If null, a default type may be used.</param>
 		/// <param name="metadata">An optional dictionary of metadata key-value pairs to associate with the blob. If null, no metadata is set.</param>
 		/// <param name="cacheControl">An optional cache control header value to set on the blob. If null, no cache control is applied.</param>
@@ -176,7 +176,7 @@ namespace Picton.Interfaces
 		/// <param name="maxLeaseAttempts">The maximum number of attempts to acquire a lease if acquireLease is true. Must be greater than zero.</param>
 		/// <param name="cancellationToken">A cancellation token that can be used to cancel the upload operation.</param>
 		/// <returns>A task that represents the asynchronous upload operation.</returns>
-		Task UploadBytesAsync(string blobName, byte[] buffer, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default);
+		Task UploadBytesAsync(string blobName, byte[] content, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Asynchronously uploads a file to the specified blob, applying optional metadata, content type, and upload settings.
@@ -202,7 +202,7 @@ namespace Picton.Interfaces
 		/// uploading. The operation may retry lease acquisition up to maxLeaseAttempts times. The caller is responsible for
 		/// ensuring that the stream remains open and readable for the duration of the upload.</remarks>
 		/// <param name="blobName">The name of the blob to which the stream will be uploaded. Cannot be null or empty.</param>
-		/// <param name="stream">The stream containing the data to upload. The stream must be readable and positioned at the start of the data to
+		/// <param name="content">The stream containing the data to upload. The stream must be readable and positioned at the start of the data to
 		/// upload.</param>
 		/// <param name="mimeType">The MIME type to associate with the blob. If null, a default content type may be used.</param>
 		/// <param name="metadata">An optional dictionary of metadata key-value pairs to associate with the blob. Keys and values must conform to
@@ -213,7 +213,7 @@ namespace Picton.Interfaces
 		/// <param name="maxLeaseAttempts">The maximum number of attempts to acquire a lease if requested. Must be greater than zero.</param>
 		/// <param name="cancellationToken">A cancellation token that can be used to cancel the upload operation.</param>
 		/// <returns>A task that represents the asynchronous upload operation.</returns>
-		Task UploadStreamAsync(string blobName, Stream stream, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default);
+		Task UploadStreamAsync(string blobName, Stream content, string mimeType = null, IDictionary<string, string> metadata = null, string cacheControl = null, string contentEncoding = null, bool acquireLease = false, int maxLeaseAttempts = 1, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Asynchronously uploads the specified text content to a blob with the given name, applying optional metadata and

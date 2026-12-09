@@ -65,7 +65,7 @@ namespace Picton
 			// From: https://docs.microsoft.com/en-us/rest/api/storageservices/lease-container
 			// The Lease Container operation establishes and manages a lock on a container for delete operations.
 			// The lock duration can be 15 to 60 seconds, or can be infinite.
-			if (leaseTime.HasValue && (leaseTime.Value < TimeSpan.FromSeconds(15) | leaseTime.Value > TimeSpan.FromSeconds(60)))
+			if (leaseTime.HasValue && (leaseTime.Value < TimeSpan.FromSeconds(15) || leaseTime.Value > TimeSpan.FromSeconds(60)))
 			{
 				throw new ArgumentOutOfRangeException(nameof(leaseTime), "Lease duration must be between 15 and 60 seconds");
 			}
